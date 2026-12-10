@@ -90,6 +90,7 @@ The package claims Unicode 18 support.
 
 - The text is the emoji repeated `count` times, built with Dart's string repeat. There is no separator.
 - **Send:** `SharePlus.instance.share(ShareParams(text: ...))`. On web, if sharing is unavailable, fall back to Copy.
+- **share_plus on web** (13.3.1, checked in its source on 2026-12-10): when the browser cannot share, it opens a `mailto:` link with the whole text as the body by default, which is useless for a million emojis. The app turns this off with `mailToFallbackEnabled: false`, so the package throws instead and the app copies. A successful web share returns the status `unavailable`, so that status cannot be used to detect failure.
 - **Copy:** `Clipboard.setData`, then a "Copied!" snack bar.
 - Both run inside `try`/`catch`. Any failure shows the friendly "That's too many for sharing. Try a smaller number." snack bar.
 - **Known risk:** Android passes shared text between apps through a channel limited to about 1 MB. A million 🍕 is about 4 MB, so sharing very large counts will most likely fail inside Android before WhatsApp ever sees it, possibly as a crash. The clipboard has the same limit. Behavior on web depends on the browser.
