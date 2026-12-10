@@ -80,6 +80,8 @@ The package claims Unicode 18 support.
 
 ## 7. Rain rendering
 
+The tuning values are single constants: the drop limit in `rain_screen.dart`, and the drop sizes and speed range in `rain_drop.dart`.
+
 - The rain is one `CustomPainter` driven by a `Ticker` from the screen's state. Each frame moves the drops by the elapsed time and repaints through the painter's `repaint` listenable, without rebuilding widgets.
 - At most about 200 drops are alive at once, whatever the count. A finished drop is respawned at the top while the rain runs. The reveal shows the real number. This keeps the animation smooth for a million.
 - Each emoji is laid out once per size with a `TextPainter` and reused every frame; only position and rotation change.

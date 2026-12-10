@@ -2,6 +2,19 @@
 
 The steps to build the app described in [PRODUCT.md](PRODUCT.md) with the architecture in [ARCHITECTURE.md](ARCHITECTURE.md). Each step ends with a check; finish it before starting the next step. Run `flutter analyze` and `flutter test` at the end of every step.
 
+## Status (2026-12-10)
+
+Steps 1 to 6 are built and committed. `flutter analyze` is clean, all 30 tests pass and `flutter build web` succeeds.
+
+Not yet checked, because no Android device was connected while building:
+
+- The app on a real Android device at all.
+- Step 4: the grid column count in a wide browser window and on a phone.
+- Step 5: Send and Copy with 1,000,000 on Android and in Chrome. Record the result in section 8 of ARCHITECTURE.md; if the app crashes, decide between a send cap and the `.txt` file fallback.
+- Step 6: smooth rain with 1,000,000 (performance overlay), the speed, the screen staying awake, and the full-screen mode on Android.
+
+Next: those checks, then step 7.
+
 ## Step 1 - Project setup
 
 1. Add the packages: `flutter pub add emojis share_plus wakelock_plus`.
