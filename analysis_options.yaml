@@ -1,38 +1,89 @@
-# This file configures the analyzer, which statically analyzes Dart code to
-# check for errors, warnings, and lints.
-#
-# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
-# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
-# invoked from the command line by running `flutter analyze`.
+# analysis_options.yaml configurează analizorul Dart, care verifică codul fără să-l ruleze.
+# Problemele găsite apar în editor sau cu comanda `flutter analyze`.
 
-# The following line activates a set of recommended lints for Flutter apps,
-# packages, and plugins designed to encourage good coding practices.
+# Activează regulile recomandate pentru aplicațiile Flutter, din pachetul flutter_lints.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Fișierele pe care analizorul nu le verifică: codul generat și proiectele pentru platforme.
   exclude:
     - build/**
     - android/**
-    - ios/**
     - web/**
-    - windows/**
-    - macos/**
-    - linux/**
 
 linter:
-  # The lint rules applied to this project can be customized in the
-  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
-  # included above or to enable additional rules. A list of all available lints
-  # and their documentation is published at https://dart.dev/lints.
-  #
-  # Instead of disabling a lint rule for the entire project in the
-  # section below, it can also be suppressed for a single line of code
-  # or a specific dart file by using the `// ignore: name_of_lint` and
-  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
-  # producing the lint.
+  # Aici se pot activa reguli noi (nume_regula: true) sau dezactiva reguli existente (false).
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+    # Nu pune `final` la parametrii obișnuiți: semnăturile rămân scurte, iar parameter_assignments
+    # oprește oricum schimbarea lor. În constructorul primar, `final` face din parametru un câmp,
+    # deci acolo rămâne.
+    avoid_final_parameters: true
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+    # Scrie `;` în loc de `{}` când o clasă nu are nimic în corp.
+    empty_container_bodies: true
+
+    # Inițializează un câmp direct în declarația lui, nu în constructorul primar.
+    initialize_in_field_declaration: true
+
+    # Nu scrie tipul variabilelor locale, lasă-l pe Dart să-l deducă, ca `var` din Java.
+    omit_local_variable_types: true
+
+    # Nu da valori noi parametrilor: un parametru păstrează ce a primit de la apelant.
+    parameter_assignments: true
+
+    # Pune `const` la widget-urile și valorile care nu se schimbă, ca Flutter să le refolosească
+    # în loc să le construiască din nou.
+    prefer_const_constructors: true
+
+    # Declară cu `const`, nu cu `final`, o variabilă a cărei valoare e cunoscută dinainte.
+    prefer_const_declarations: true
+
+    # Pune `const` la listele date widget-urilor, cum este lista `children`.
+    prefer_const_literals_to_create_immutables: true
+
+    # Marchează `final` un câmp privat care nu primește altă valoare (regulă recomandată și de
+    # flutter_lints).
+    prefer_final_fields: true
+
+    # Marchează `final` variabila unei bucle for-each, ca pe orice variabilă locală.
+    prefer_final_in_for_each: true
+
+    # Marchează `final` o variabilă locală care nu primește altă valoare, ca o schimbare a ei să
+    # iasă în evidență.
+    prefer_final_locals: true
+
+    # Folosește ghilimele simple pentru texte, convenția obișnuită în Dart și Flutter.
+    prefer_single_quotes: true
+
+    # Șterge `break` de la finalul unui case: în Dart 3, un case nu trece mai departe în următorul,
+    # spre deosebire de switch-ul clasic din Java și JavaScript.
+    unnecessary_breaks: true
+
+    # Șterge un `const` de prisos, acolo unde contextul e deja constant (regulă recomandată și de
+    # flutter_lints).
+    unnecessary_const: true
+
+    # Șterge `const` din constructorul unui enum, unde e oricum implicit.
+    unnecessary_const_in_enum_constructor: true
+
+    # Nu marca cu `?` o variabilă `final` care nu primește niciodată null (regulă recomandată și
+    # de flutter_lints).
+    unnecessary_nullable_for_final_variable_declarations: true
+
+    # Șterge corpul gol al unui constructor primar.
+    unnecessary_primary_constructor_body: true
+
+    # Scrie `new` în loc de numele clasei la constructorii declarați în corpul clasei.
+    unnecessary_type_name_in_constructor: true
+
+    # Declară un câmp direct în constructorul primar, cu `final`, în loc de `this.color`.
+    use_declaring_parameters: true
+
+# Setările pentru `dart format`, care aranjează automat codul.
+formatter:
+  # Lungimea maximă a unui rând, în caractere.
+  page_width: 100
+
+  # Păstrează virgulele de la finalul listelor de parametri, ca fiecare parametru să stea pe
+  # rândul lui.
+  trailing_commas: preserve
