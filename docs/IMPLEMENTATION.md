@@ -15,7 +15,7 @@ The steps to build the app described in [PRODUCT.md](PRODUCT.md) with the archit
 ## Step 2 - Emoji catalog
 
 1. Write `logic/emoji_catalog.dart`: the app's emoji list (all emojis except the "Component" group), the ordered list of groups for the chips, and a function that filters by query and group.
-2. Unit tests: "piz" finds 🍕; search ignores case; "heart" with the Smileys group shows only faces; the "Component" group never appears; an unknown query returns an empty list.
+2. Unit tests: "piz" finds 🍕; search ignores case; "cat" with the Smileys group shows only the cat faces; the "Component" group never appears; an unknown query returns an empty list.
 
 **Check:** the tests pass.
 

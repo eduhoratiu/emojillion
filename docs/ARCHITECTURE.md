@@ -29,6 +29,8 @@ Copying uses Flutter's own `Clipboard`; no package is needed.
 lib/
   main.dart              runApp only
   app.dart               EmojillionApp: MaterialApp, light and dark themes
+  common/
+    strings.dart         every text shown in the UI
   logic/
     emoji_catalog.dart   emoji list, groups, search and filter (pure Dart)
     count.dart           parse and validate the count, format "×1,000,000" (pure Dart)
@@ -66,7 +68,7 @@ The `emojis` package (version 3.3.0 checked on 2026-12-07) provides:
 - A list of all emojis, each with a name, a character, a group and a subgroup.
 - Lookup by group, used for the filter chips.
 - Keyword search, but only by exact whole keyword. The app therefore does its own substring search over names.
-- Skin tone variants generated from base emojis, not listed separately. v1 uses base emojis only.
+- Skin tone variants listed as separate emojis, with "skin tone" in the name, such as "OK hand: light skin tone" (checked on 2026-12-10). v1 hides them and shows base emojis only.
 
 The package claims Unicode 18 support.
 
@@ -101,6 +103,7 @@ The package claims Unicode 18 support.
 ## 10. Quality
 
 - `flutter_lints`, plus the `public_member_api_docs` lint. Private items get doc comments by convention.
+- Code and doc comments are in Romanian, written for students: they explain the Dart and Flutter concepts the code uses, often by comparison with Java, JavaScript or Python. Test names and UI texts stay in English.
 - Unit tests for `logic/`, widget tests for each screen, and a manual check of the rain and of sending on a real Android device and in Chrome.
 
 ## 11. Later features

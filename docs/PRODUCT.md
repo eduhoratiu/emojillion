@@ -71,7 +71,7 @@ The back arrow on Screen 2 returns to Screen 1 with the search text and the sele
 
 - **Search box** at the top. It matches part of the emoji name, case-insensitive, so "piz" finds 🍕.
 - **Group filter chips** in one horizontally scrollable row: "All" plus one chip per emoji group (Smileys & Emotion, People & Body, Animals & Nature, Food & Drink, Activities, Travel & Places, Objects, Symbols, Flags). The "Component" group (bare skin tone swatches, hair pieces) is hidden.
-- Search and filter combine: "heart" with the Smileys chip on shows only the heart faces.
+- Search and filter combine: "cat" with the Smileys chip on shows only the cat faces, not the animals.
 - **Grid** of all matching emojis. The number of columns adapts to the screen width, so wide web screens show more emojis per row instead of larger ones.
 - **Empty state:** "No emojis found" when nothing matches.
 - Tapping an emoji opens Screen 2 directly. There is no separate "select" button.

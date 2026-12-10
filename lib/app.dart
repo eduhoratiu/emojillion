@@ -1,42 +1,64 @@
-/// The root widget, with the app's light and dark themes.
+/// Rădăcina aplicației, cu tema luminoasă și cea întunecată.
 library;
 
+// Pachetul Material: widget-uri de bază, culori și iconițe.
 import 'package:material_ui/material_ui.dart';
 
-/// The single accent color the whole theme is generated from.
+// Textele aplicației; cu `as strings` le folosim cu prefix, de exemplu strings.appName.
+import 'common/strings.dart' as strings;
+
+/// Culoarea de accent din care Flutter generează toate culorile temei.
 const Color _accentColor = Colors.amber;
 
-/// The root of the app: title, themes and home screen.
+/// Rădăcina aplicației: configurează MaterialApp, cu temele și primul ecran.
 class const EmojillionApp({super.key}) extends StatelessWidget {
-  /// Creates the root of the app.
+  /// Creează aplicația.
   this;
 
+  // Metoda build descrie ce afișează widget-ul; Flutter o apelează când are nevoie să-l deseneze.
   @override
   Widget build(BuildContext context) {
+    // MaterialApp pregătește aplicația: tema, direcția textului, navigarea între ecrane.
     return MaterialApp(
-      title: 'Emojillion',
+      // Ascunde eticheta roșie "DEBUG" din colțul ecranului.
       debugShowCheckedModeBanner: false,
+
+      // Numele aplicației folosit de sistem, de exemplu titlul tab-ului în browser.
+      title: strings.appName,
+
+      // Tema luminoasă; fromSeed generează din culoarea de accent toate culorile potrivite.
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: _accentColor),
+        colorScheme: ColorScheme.fromSeed(seedColor: _accentColor),
       ),
+
+      // Tema întunecată, generată din aceeași culoare de accent.
       darkTheme: ThemeData(
-        colorScheme: .fromSeed(
+        colorScheme: ColorScheme.fromSeed(
           seedColor: _accentColor,
-          brightness: .dark,
+          brightness: Brightness.dark,
         ),
       ),
-      themeMode: .system,
+
+      // Alege tema după setarea telefonului sau a browserului: luminoasă sau întunecată.
+      themeMode: ThemeMode.system,
+
+      // Ecranul afișat când pornește aplicația.
       home: const _PlaceholderHome(),
     );
   }
 }
 
-/// Temporary home screen until the Pick screen exists.
+/// Ecran temporar, până când există ecranul de alegere a emoji-ului.
 class const _PlaceholderHome() extends StatelessWidget {
+  /// Creează ecranul temporar.
+  this;
+
+  // Metoda build descrie ce afișează ecranul.
   @override
   Widget build(BuildContext context) {
+    // Scaffold este scheletul unui ecran Material; aici are doar un text în mijloc.
     return const Scaffold(
-      body: Center(child: Text('Emojillion')),
+      body: Center(child: Text(strings.appName)),
     );
   }
 }
