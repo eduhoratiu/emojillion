@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 // Textele aplicației; cu `as strings` le folosim cu prefix, de exemplu strings.appName.
 import 'common/strings.dart' as strings;
 
+// Primul ecran al aplicației, aflat în folderul screens/.
+import 'screens/pick_screen.dart';
+
 /// Culoarea de accent din care Flutter generează toate culorile temei.
 const Color _accentColor = Colors.amber;
 
@@ -43,22 +46,7 @@ class const EmojillionApp({super.key}) extends StatelessWidget {
       themeMode: ThemeMode.system,
 
       // Ecranul afișat când pornește aplicația.
-      home: const _PlaceholderHome(),
-    );
-  }
-}
-
-/// Ecran temporar, până când există ecranul de alegere a emoji-ului.
-class const _PlaceholderHome() extends StatelessWidget {
-  /// Creează ecranul temporar.
-  this;
-
-  // Metoda build descrie ce afișează ecranul.
-  @override
-  Widget build(BuildContext context) {
-    // Scaffold este scheletul unui ecran Material; aici are doar un text în mijloc.
-    return const Scaffold(
-      body: Center(child: Text(strings.appName)),
+      home: const PickScreen(),
     );
   }
 }
