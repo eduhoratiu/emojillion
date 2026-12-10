@@ -96,8 +96,11 @@ void main() {
   testWidgets('Show opens the rain screen', (WidgetTester tester) async {
     await _pumpMakeScreen(tester);
 
+    // Ploaia nu se oprește singură, deci pumpAndSettle ar aștepta la nesfârșit; lăsăm doar o
+    // secundă pentru animația de trecere la ecranul nou.
     await tester.tap(_button('Show'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
     expect(find.byType(RainScreen), findsOneWidget);
   });

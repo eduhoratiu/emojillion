@@ -30,6 +30,9 @@ const String sendAction = 'Send';
 /// Butonul care copiază emoji-urile în clipboard.
 const String copyAction = 'Copy';
 
+/// Indiciul din partea de jos a ploii.
+const String tapToStop = 'tap to stop';
+
 /// Mesajul afișat după copiere.
 const String copiedSnack = 'Copied!';
 
