@@ -52,6 +52,9 @@ linter:
     # iasă în evidență.
     prefer_final_locals: true
 
+    # Cere un comentariu de documentare (`///`) la fiecare element public: clasă, funcție, câmp.
+    public_member_api_docs: true
+
     # Folosește ghilimele simple pentru texte, convenția obișnuită în Dart și Flutter.
     prefer_single_quotes: true
 

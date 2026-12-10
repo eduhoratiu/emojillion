@@ -12,49 +12,39 @@ The steps to build the app described in [PRODUCT.md](PRODUCT.md) with the archit
 
 **Check:** the app starts on an Android device and in Chrome, showing the placeholder.
 
-## Step 2 - Sending spike on a real device
-
-Test the biggest product risk before building the screens.
-
-1. Write `logic/send.dart`: a function that builds the text from an emoji and a count, a `share` function and a `copy` function. Both catch every exception and report success or failure to the caller.
-2. Put two temporary buttons on the placeholder screen that share and copy 1,000,000 🍕 and show the result in a snack bar.
-3. On a real Android device, try sharing to WhatsApp and copying.
-4. In Chrome, try both too, and check what `share_plus` does when Web Share is unavailable (desktop Chrome on some systems). Make sure that case falls back to copying.
-
-**Check:** record what happened in section 8 of ARCHITECTURE.md. If the app crashes and the crash cannot be caught, stop and decide with the user between a send cap and the `.txt` file fallback before going on. Otherwise remove the temporary buttons.
-
-## Step 3 - Emoji catalog
+## Step 2 - Emoji catalog
 
 1. Write `logic/emoji_catalog.dart`: the app's emoji list (all emojis except the "Component" group), the ordered list of groups for the chips, and a function that filters by query and group.
 2. Unit tests: "piz" finds 🍕; search ignores case; "heart" with the Smileys group shows only faces; the "Component" group never appears; an unknown query returns an empty list.
 
 **Check:** the tests pass.
 
-## Step 4 - Count logic
+## Step 3 - Count logic
 
 1. Write `logic/count.dart`: parse the field text to a count, returning null for empty, 0 or over 1,000,000; and format a count for the reveal with thousands separators ("×1,000,000").
 2. Unit tests for the valid range, both limits, empty input and the formatting.
 
 **Check:** the tests pass.
 
-## Step 5 - Screen 1, Pick
+## Step 4 - Screen 1, Pick
 
 1. Build `PickScreen` as described in section 6.1 of PRODUCT.md: search field, horizontally scrollable group chips with "All" first, emoji grid and empty state.
-2. Make it the app's home screen. Tapping an emoji pushes `MakeScreen` (a placeholder until step 6).
+2. Make it the app's home screen. Tapping an emoji pushes `MakeScreen` (a placeholder until step 5).
 3. Widget tests: typing filters the grid; a chip filters the grid; no match shows "No emojis found"; tapping an emoji opens Screen 2.
 
 **Check:** the tests pass; on a phone and in a wide browser window the grid shows more columns when it is wider; after going back from Screen 2 the search and filter are still in place.
 
-## Step 6 - Screen 2, Make
+## Step 5 - Screen 2, Make
 
-1. Build `MakeScreen` as described in section 6.2 of PRODUCT.md: large emoji and name, number field with digits only and the numeric keyboard, quick-pick chips, hint for invalid input, and the Show, Send and Copy buttons.
-2. Wire Send and Copy to `logic/send.dart`, with the "Copied!" and failure snack bars.
-3. Show pushes `RainScreen` (a placeholder until step 7).
-4. Widget tests: a chip fills the field; invalid input disables the three buttons and shows the hint; valid input enables them.
+1. Write `logic/send.dart`: a function that builds the text from an emoji and a count, a `share` function and a `copy` function. Both catch every exception and report success or failure to the caller. On web, sharing falls back to copying when the browser cannot share.
+2. Build `MakeScreen` as described in section 6.2 of PRODUCT.md: large emoji and name, number field with digits only and the numeric keyboard, quick-pick chips, hint for invalid input, and the Show, Send and Copy buttons.
+3. Wire Send and Copy to `logic/send.dart`, with the "Copied!" and failure snack bars.
+4. Show pushes `RainScreen` (a placeholder until step 6).
+5. Widget tests: a chip fills the field; invalid input disables the three buttons and shows the hint; valid input enables them.
 
-**Check:** the tests pass; Send and Copy work on Android and in Chrome.
+**Check:** the tests pass; Send and Copy work on Android and in Chrome, including with 1,000,000. Record what happens with 1,000,000 in section 8 of ARCHITECTURE.md. If the app crashes and the crash cannot be caught, decide with the user between a send cap and the `.txt` file fallback.
 
-## Step 7 - Screen 3, Rain
+## Step 6 - Screen 3, Rain
 
 1. Write `rain/rain_drop.dart`: a drop with a position, size, speed and spin, a way to create a random drop at the top, and a way to advance it by elapsed time.
 2. Write `rain/rain_painter.dart`: draws every drop with a cached `TextPainter` per size, rotated by its spin.
@@ -63,7 +53,7 @@ Test the biggest product risk before building the screens.
 
 **Check:** the tests pass; the rain runs smoothly with 1,000,000 on a real Android device (check with the Flutter DevTools performance overlay) and in Chrome; the screen does not turn off during the rain.
 
-## Step 8 - Final pass
+## Step 7 - Final pass
 
 1. Check both light and dark mode on every screen.
 2. Check all product flows from PRODUCT.md once more on Android and in Chrome.

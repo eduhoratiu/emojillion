@@ -91,7 +91,7 @@ The package claims Unicode 18 support.
 - **Copy:** `Clipboard.setData`, then a "Copied!" snack bar.
 - Both run inside `try`/`catch`. Any failure shows the friendly "That's too many for sharing. Try a smaller number." snack bar.
 - **Known risk:** Android passes shared text between apps through a channel limited to about 1 MB. A million 🍕 is about 4 MB, so sharing very large counts will most likely fail inside Android before WhatsApp ever sees it, possibly as a crash. The clipboard has the same limit. Behavior on web depends on the browser.
-- **Early test:** share and copy 1,000,000 emojis on a real Android device, before building the screens (step 2 of IMPLEMENTATION.md). If the failure turns out to be a crash the app cannot catch, revisit the "no send cap" decision. The option considered was to share plain text up to a safe size and a `.txt` file above it, since files are not subject to the 1 MB limit.
+- **Test in the app:** share and copy 1,000,000 emojis on a real Android device once Screen 2 works (step 5 of IMPLEMENTATION.md). If the failure turns out to be a crash the app cannot catch, revisit the "no send cap" decision. The option considered was to share plain text up to a safe size and a `.txt` file above it, since files are not subject to the 1 MB limit.
 
 ## 9. Look and feel
 

@@ -1,11 +1,11 @@
 {
-    "name": "emojillion",
-    "short_name": "emojillion",
+    "name": "Emojillion",
+    "short_name": "Emojillion",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Pick any emoji, make up to a million of them, then rain them on the screen or send them.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
