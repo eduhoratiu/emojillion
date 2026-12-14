@@ -32,6 +32,10 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+# Release files copied out of build/ for uploading
+/dist/
+# Draft commit message written by the commitgist skill
+/next-commit-message.md
 
 # Symbolication related
 app.*.symbols

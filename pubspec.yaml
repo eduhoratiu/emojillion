@@ -49,6 +49,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -91,3 +92,19 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# App icons, generated with: dart run flutter_launcher_icons
+# The source images are exported from docs/assets/icon (see the README there).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "docs/assets/icon/export/icon.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "#1E1856"
+  adaptive_icon_foreground: "docs/assets/icon/export/foreground.png"
+  # The foreground is drawn on the full 108 dp layer, so it needs no extra padding.
+  adaptive_icon_foreground_inset: 0
+  web:
+    generate: true
+    background_color: "#1E1856"
+    theme_color: "#1E1856"
