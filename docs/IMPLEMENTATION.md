@@ -15,6 +15,8 @@ Not yet checked, because no Android device was connected while building:
 
 Next: those checks, then step 7.
 
+Update (2026-12-14): the app now builds and runs on the Android emulator, so the checks above can run there; only the smoothness of the rain still needs a real phone. Version 0.1.0 was built as a release APK for a first GitHub pre-release, ahead of step 7. The remaining work is tracked in [issues/](issues/): run-the-on-device-checks and finish-the-final-pass.
+
 ## Step 1 - Project setup
 
 1. Add the packages: `flutter pub add emojis share_plus wakelock_plus`.
