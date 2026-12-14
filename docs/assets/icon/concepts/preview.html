@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emojillion icon concepts</title>
+<style>
+  body { margin: 0; padding: 40px; font: 16px/1.5 system-ui, sans-serif; background: #ECEAF2; color: #1D1B26; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 32px; max-width: 70ch; }
+  .concept { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; padding: 28px 0; border-top: 1px solid #CFCBDA; }
+  .concept h2 { font-size: 22px; margin: 0 0 6px; }
+  .concept p { margin: 0; max-width: 46ch; }
+  .shapes { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .shapes img { display: block; }
+  .big { width: 200px; height: 200px; border-radius: 44px; }
+  .circle { width: 120px; height: 120px; border-radius: 50%; }
+  .squircle { width: 120px; height: 120px; border-radius: 34%; }
+  /* Launchers show the central 72/108 of an adaptive icon, so the masks zoom in by that ratio. */
+  .crop { overflow: hidden; }
+  .crop img { width: 150%; height: 150%; margin: -25%; }
+  .home { display: flex; gap: 22px; padding: 18px 22px; border-radius: 18px; }
+  .home.light { background: #DCE6F0; }
+  .home.dark { background: #15131C; }
+  .home .crop { width: 48px; height: 48px; border-radius: 50%; }
+  .homes { display: flex; gap: 16px; }
+</style>
+</head>
+<body>
+<h1>Emojillion icon concepts</h1>
+<p class="lead">Each icon is shown large, then cropped to a circle and a rounded square as Android launchers do, then at real home-screen size on a light and a dark wallpaper.</p>
+
+<section class="concept">
+  <div><h2>A. Downpour</h2><p>Emojis rain down a night sky, like the rain screen. It shows what the app does.</p></div>
+  <div class="shapes">
+    <img class="big" src="a-downpour.svg" alt="">
+    <div class="crop circle"><img src="a-downpour.svg" alt=""></div>
+    <div class="crop squircle"><img src="a-downpour.svg" alt=""></div>
+    <div class="homes"><div class="home light"><div class="crop"><img src="a-downpour.svg" alt=""></div></div><div class="home dark"><div class="crop"><img src="a-downpour.svg" alt=""></div></div></div>
+  </div>
+</section>
+
+<section class="concept">
+  <div><h2>B. Mosaic</h2><p>One big smiley covered in hundreds of tiny ones. It shows the million.</p></div>
+  <div class="shapes">
+    <img class="big" src="b-mosaic.svg" alt="">
+    <div class="crop circle"><img src="b-mosaic.svg" alt=""></div>
+    <div class="crop squircle"><img src="b-mosaic.svg" alt=""></div>
+    <div class="homes"><div class="home light"><div class="crop"><img src="b-mosaic.svg" alt=""></div></div><div class="home dark"><div class="crop"><img src="b-mosaic.svg" alt=""></div></div></div>
+  </div>
+</section>
+
+<section class="concept">
+  <div><h2>C. Echo</h2><p>The same face, copied again and again, like a message full of emojis.</p></div>
+  <div class="shapes">
+    <img class="big" src="c-echo.svg" alt="">
+    <div class="crop circle"><img src="c-echo.svg" alt=""></div>
+    <div class="crop squircle"><img src="c-echo.svg" alt=""></div>
+    <div class="homes"><div class="home light"><div class="crop"><img src="c-echo.svg" alt=""></div></div><div class="home dark"><div class="crop"><img src="c-echo.svg" alt=""></div></div></div>
+  </div>
+</section>
+</body>
+</html>

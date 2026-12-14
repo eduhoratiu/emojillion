@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Concept C, Echo: the same face copied again and again, like a message full of emojis. -->
+  <defs>
+    <symbol id="face" viewBox="-110 -110 220 220">
+      <circle r="100" fill="var(--fill)" stroke="#FF4F8B" stroke-width="10"/>
+      <ellipse cx="-34" cy="-28" rx="12" ry="20" fill="#3A2200"/>
+      <ellipse cx="34" cy="-28" rx="12" ry="20" fill="#3A2200"/>
+      <path d="M -54 14 L 54 14 Q 54 70 0 70 Q -54 70 -54 14 Z" fill="#3A2200"/>
+    </symbol>
+  </defs>
+  <rect width="1024" height="1024" fill="#FF4F8B"/>
+  <!-- Back copies blend from the background toward amber; the front copy is full amber. -->
+  <use href="#face" x="216" y="216" width="374" height="374" style="--fill:#FF6D75"/>
+  <use href="#face" x="276" y="276" width="374" height="374" style="--fill:#FF8B64"/>
+  <use href="#face" x="336" y="336" width="374" height="374" style="--fill:#FFAA50"/>
+  <use href="#face" x="396" y="396" width="374" height="374" style="--fill:#FFC83D"/>
+</svg>
